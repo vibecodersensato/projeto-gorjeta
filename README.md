@@ -1,6 +1,11 @@
-# TODO(projeto): nome do projeto
+# Calculadora de gorjeta e divisão de conta
 
-TODO(projeto): descrição pública
+Calcula a gorjeta e divide o total em reais de forma rápida e sem diferença de centavos, eliminando a demora e os erros comuns ao fechar a conta no fim de uma refeição.
+
+## Para quem é
+
+- **Organizador da conta do grupo:** calcula a gorjeta e divide o total com gorjeta entre as pessoas sem diferença na soma final, deixando claro quem paga um centavo a mais quando houver centavos de sobra.
+- **Cliente individual:** calcula com segurança o valor da gorjeta e o total a pagar na própria conta.
 
 ## Este projeto foi criado com Urdume
 
