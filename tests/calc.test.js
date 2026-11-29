@@ -209,6 +209,72 @@
     assertEqual(calc.formatarMoedaBRL(9999999), "R$ 99.999,99");
   });
 
+  // --- Formatacao do resumo em texto ---
+  teste("Formata resumo em linhas separadas para conta individual (1 pessoa)", function () {
+    var r = calc.calcularDivisao({
+      valorContaTexto: "100,00",
+      percentualTexto: "10",
+      pessoasTexto: "1"
+    });
+    var esperado = [
+      "Conta: R$ 100,00",
+      "Gorjeta (10%): R$ 10,00",
+      "Total com gorjeta: R$ 110,00",
+      "Valor por pessoa (1 pessoa): R$ 110,00"
+    ].join("\n");
+    assertEqual(calc.formatarResumoTexto(r), esperado);
+  });
+
+  teste("Formata resumo em linhas separadas para grupo com divisao exata", function () {
+    var r = calc.calcularDivisao({
+      valorContaTexto: "100,00",
+      percentualTexto: "10",
+      pessoasTexto: "2"
+    });
+    var esperado = [
+      "Conta: R$ 100,00",
+      "Gorjeta (10%): R$ 10,00",
+      "Total com gorjeta: R$ 110,00",
+      "Valor por pessoa (2 pessoas): R$ 55,00"
+    ].join("\n");
+    assertEqual(calc.formatarResumoTexto(r), esperado);
+  });
+
+  teste("Formata resumo com centavos de sobra (plural extra e singular base)", function () {
+    var r = calc.calcularDivisao({
+      valorContaTexto: "100,00",
+      percentualTexto: "10",
+      pessoasTexto: "3"
+    });
+    var esperado = [
+      "Conta: R$ 100,00",
+      "Gorjeta (10%): R$ 10,00",
+      "Total com gorjeta: R$ 110,00",
+      "Valor por pessoa (3 pessoas): 2 pessoas pagam R$ 36,67 e 1 pessoa paga R$ 36,66 (R$ 0,01 a mais nas primeiras pessoas)"
+    ].join("\n");
+    assertEqual(calc.formatarResumoTexto(r), esperado);
+  });
+
+  teste("Formata resumo com centavos de sobra (singular extra e plural base)", function () {
+    var r = calc.calcularDivisao({
+      valorContaTexto: "0,01",
+      percentualTexto: "0",
+      pessoasTexto: "3"
+    });
+    var esperado = [
+      "Conta: R$ 0,01",
+      "Gorjeta (0%): R$ 0,00",
+      "Total com gorjeta: R$ 0,01",
+      "Valor por pessoa (3 pessoas): 1 pessoa paga R$ 0,01 e 2 pessoas pagam R$ 0,00 (R$ 0,01 a mais nas primeiras pessoas)"
+    ].join("\n");
+    assertEqual(calc.formatarResumoTexto(r), esperado);
+  });
+
+  teste("Retorna texto vazio ao tentar formatar resumo de resultado invalido ou nulo", function () {
+    assertEqual(calc.formatarResumoTexto(null), "");
+    assertEqual(calc.formatarResumoTexto({ ok: false, erros: { conta: "Erro" } }), "");
+  });
+
   // --- Execucao / exibicao ---
   var total = resultados.length;
   var falhas = resultados.filter(function (item) { return !item.ok; });
