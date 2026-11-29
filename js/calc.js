@@ -182,6 +182,80 @@
     return { ok: true, valor: pessoas };
   }
 
+  /**
+   * Formata um valor inteiro em centavos para o padrao monetario brasileiro (ex.: "R$ 1.250,50").
+   */
+  function formatarMoedaBRL(centavos) {
+    var inteiro = Math.round(Number(centavos) || 0);
+    var negativo = inteiro < 0;
+    var absoluto = Math.abs(inteiro);
+    var reais = Math.floor(absoluto / 100);
+    var restoCentavos = absoluto % 100;
+
+    var reaisStr = String(reais).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    var centavosStr = restoCentavos < 10 ? "0" + restoCentavos : String(restoCentavos);
+
+    return (negativo ? "-R$ " : "R$ ") + reaisStr + "," + centavosStr;
+  }
+
+  /**
+   * Valida todas as entradas e calcula gorjeta, total com gorjeta e divisao exata em centavos inteiros.
+   * Os centavos de sobra sao distribuidos (+1 centavo) entre as primeiras pessoas para fechar a soma exata.
+   */
+  function calcularDivisao(entrada) {
+    var dados = entrada || {};
+    var resConta = parseValorConta(dados.valorContaTexto);
+    var resPercentual = validarPercentual(dados.percentualTexto);
+    var resPessoas = validarNumeroPessoas(dados.pessoasTexto);
+
+    var erros = {};
+    var temErro = false;
+
+    if (!resConta.ok) {
+      erros.conta = resConta.erro;
+      temErro = true;
+    }
+    if (!resPercentual.ok) {
+      erros.gorjeta = resPercentual.erro;
+      temErro = true;
+    }
+    if (!resPessoas.ok) {
+      erros.pessoas = resPessoas.erro;
+      temErro = true;
+    }
+
+    if (temErro) {
+      return { ok: false, erros: erros };
+    }
+
+    var contaCentavos = resConta.valor;
+    var percentualGorjeta = resPercentual.valor;
+    var numeroPessoas = resPessoas.valor;
+
+    var gorjetaCentavos = Math.round((contaCentavos * percentualGorjeta) / 100);
+    var totalComGorjetaCentavos = contaCentavos + gorjetaCentavos;
+
+    var valorBasePessoaCentavos = Math.floor(totalComGorjetaCentavos / numeroPessoas);
+    var pessoasComCentavoExtra = totalComGorjetaCentavos % numeroPessoas;
+    var pessoasValorBase = numeroPessoas - pessoasComCentavoExtra;
+    var valorPessoaComExtraCentavos = pessoasComCentavoExtra > 0
+      ? valorBasePessoaCentavos + 1
+      : valorBasePessoaCentavos;
+
+    return {
+      ok: true,
+      contaCentavos: contaCentavos,
+      percentualGorjeta: percentualGorjeta,
+      gorjetaCentavos: gorjetaCentavos,
+      totalComGorjetaCentavos: totalComGorjetaCentavos,
+      numeroPessoas: numeroPessoas,
+      valorBasePessoaCentavos: valorBasePessoaCentavos,
+      pessoasComCentavoExtra: pessoasComCentavoExtra,
+      pessoasValorBase: pessoasValorBase,
+      valorPessoaComExtraCentavos: valorPessoaComExtraCentavos
+    };
+  }
+
   var api = {
     VALOR_MINIMO_CENTAVOS: VALOR_MINIMO_CENTAVOS,
     VALOR_MAXIMO_CENTAVOS: VALOR_MAXIMO_CENTAVOS,
@@ -191,7 +265,9 @@
     PESSOAS_MAXIMO: PESSOAS_MAXIMO,
     parseValorConta: parseValorConta,
     validarPercentual: validarPercentual,
-    validarNumeroPessoas: validarNumeroPessoas
+    validarNumeroPessoas: validarNumeroPessoas,
+    calcularDivisao: calcularDivisao,
+    formatarMoedaBRL: formatarMoedaBRL
   };
 
   if (typeof module !== "undefined" && module.exports) {
