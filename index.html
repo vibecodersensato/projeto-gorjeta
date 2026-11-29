@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de gorjeta e divisão de conta</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho">
+      <h1>Calculadora de gorjeta</h1>
+      <p class="subtitulo">Calcule a gorjeta e divida a conta com soma exata ao centavo.</p>
+    </header>
+
+    <section class="cartao" aria-label="Dados da conta">
+      <form id="form-calculadora" novalidate>
+        <div class="campo">
+          <label for="valor-conta" class="campo-rotulo">Valor da conta (R$)</label>
+          <input
+            id="valor-conta"
+            name="valorConta"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="Ex.: 100,00"
+            aria-describedby="ajuda-conta erro-conta"
+            aria-invalid="false"
+            class="campo-entrada"
+          >
+          <p id="ajuda-conta" class="campo-ajuda">Digite o valor em reais, com vírgula ou ponto (de R$ 0,01 a R$ 99.999,99).</p>
+          <p id="erro-conta" class="campo-erro" role="alert" hidden></p>
+        </div>
+
+        <fieldset class="campo grupo-gorjeta">
+          <legend class="campo-rotulo">Gorjeta (%)</legend>
+
+          <div class="atalhos-gorjeta" role="group" aria-label="Atalhos de gorjeta">
+            <button type="button" class="btn-atalho" data-percentual="0" aria-pressed="false">0%</button>
+            <button type="button" class="btn-atalho ativo" data-percentual="10" aria-pressed="true">10%</button>
+            <button type="button" class="btn-atalho" data-percentual="15" aria-pressed="false">15%</button>
+            <button type="button" class="btn-atalho" data-percentual="20" aria-pressed="false">20%</button>
+          </div>
+
+          <div class="subcampo">
+            <label for="percentual-gorjeta" class="campo-rotulo-secundario">Ou digite outro percentual (%)</label>
+            <input
+              id="percentual-gorjeta"
+              name="percentualGorjeta"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              value="10"
+              aria-describedby="ajuda-gorjeta erro-gorjeta"
+              aria-invalid="false"
+              class="campo-entrada"
+            >
+            <p id="ajuda-gorjeta" class="campo-ajuda">Número inteiro de 0% a 100%.</p>
+            <p id="erro-gorjeta" class="campo-erro" role="alert" hidden></p>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="numero-pessoas" class="campo-rotulo">Número de pessoas</label>
+          <input
+            id="numero-pessoas"
+            name="numeroPessoas"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            value="1"
+            aria-describedby="ajuda-pessoas erro-pessoas"
+            aria-invalid="false"
+            class="campo-entrada"
+          >
+          <p id="ajuda-pessoas" class="campo-ajuda">Número inteiro de 1 a 50 pessoas.</p>
+          <p id="erro-pessoas" class="campo-erro" role="alert" hidden></p>
+        </div>
+
+        <button type="submit" id="btn-calcular" class="btn-principal">Calcular</button>
+      </form>
+    </section>
+
+    <section id="area-resultado" class="cartao resultado" aria-live="polite" aria-atomic="true" hidden>
+      <h2 class="resultado-titulo">Resultado</h2>
+
+      <dl class="lista-resultado">
+        <div class="linha-resultado">
+          <dt>Gorjeta</dt>
+          <dd id="res-gorjeta" class="valor-resultado"></dd>
+        </div>
+        <div class="linha-resultado">
+          <dt>Total com gorjeta</dt>
+          <dd id="res-total" class="valor-resultado"></dd>
+        </div>
+        <div class="linha-resultado linha-destaque">
+          <dt>Valor por pessoa</dt>
+          <dd id="res-por-pessoa" class="valor-resultado valor-destaque"></dd>
+        </div>
+      </dl>
+
+      <p id="res-sobra" class="aviso-sobra" hidden></p>
+    </section>
+  </main>
+
+  <script src="./js/calc.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
