@@ -77,7 +77,10 @@
           <p id="erro-pessoas" class="campo-erro" role="alert" hidden></p>
         </div>
 
-        <button type="submit" id="btn-calcular" class="btn-principal">Calcular</button>
+        <div class="acoes-formulario">
+          <button type="submit" id="btn-calcular" class="btn-principal">Calcular</button>
+          <button type="button" id="btn-limpar" class="btn-secundario">Limpar</button>
+        </div>
       </form>
     </section>
 
@@ -100,6 +103,11 @@
       </dl>
 
       <p id="res-sobra" class="aviso-sobra" hidden></p>
+
+      <div class="acoes-resultado">
+        <button type="button" id="btn-copiar" class="btn-copiar">Copiar resumo</button>
+        <p id="feedback-copia" class="feedback-copia" role="status" aria-live="polite" hidden></p>
+      </div>
     </section>
   </main>
 

@@ -256,6 +256,46 @@
     };
   }
 
+  function textoPessoasResumo(quantidade) {
+    return quantidade === 1 ? "1 pessoa paga" : quantidade + " pessoas pagam";
+  }
+
+  /**
+   * Formata um resultado valido em texto de multiplas linhas pronto para envio por mensagem.
+   */
+  function formatarResumoTexto(resultado) {
+    if (!resultado || !resultado.ok) {
+      return "";
+    }
+
+    var linhas = [
+      "Conta: " + formatarMoedaBRL(resultado.contaCentavos),
+      "Gorjeta (" + resultado.percentualGorjeta + "%): " + formatarMoedaBRL(resultado.gorjetaCentavos),
+      "Total com gorjeta: " + formatarMoedaBRL(resultado.totalComGorjetaCentavos)
+    ];
+
+    if (resultado.numeroPessoas === 1) {
+      linhas.push("Valor por pessoa (1 pessoa): " + formatarMoedaBRL(resultado.valorBasePessoaCentavos));
+    } else if (resultado.pessoasComCentavoExtra === 0) {
+      linhas.push(
+        "Valor por pessoa (" + resultado.numeroPessoas + " pessoas): " +
+        formatarMoedaBRL(resultado.valorBasePessoaCentavos)
+      );
+    } else {
+      linhas.push(
+        "Valor por pessoa (" + resultado.numeroPessoas + " pessoas): " +
+        textoPessoasResumo(resultado.pessoasComCentavoExtra) + " " +
+        formatarMoedaBRL(resultado.valorPessoaComExtraCentavos) +
+        " e " +
+        textoPessoasResumo(resultado.pessoasValorBase) + " " +
+        formatarMoedaBRL(resultado.valorBasePessoaCentavos) +
+        " (R$ 0,01 a mais nas primeiras pessoas)"
+      );
+    }
+
+    return linhas.join("\n");
+  }
+
   var api = {
     VALOR_MINIMO_CENTAVOS: VALOR_MINIMO_CENTAVOS,
     VALOR_MAXIMO_CENTAVOS: VALOR_MAXIMO_CENTAVOS,
@@ -267,7 +307,8 @@
     validarPercentual: validarPercentual,
     validarNumeroPessoas: validarNumeroPessoas,
     calcularDivisao: calcularDivisao,
-    formatarMoedaBRL: formatarMoedaBRL
+    formatarMoedaBRL: formatarMoedaBRL,
+    formatarResumoTexto: formatarResumoTexto
   };
 
   if (typeof module !== "undefined" && module.exports) {
