@@ -4,6 +4,12 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 
 ## [Não lançado]
 
+### Adicionado
+
+- Agora os resultados (gorjeta, total com gorjeta e valor por pessoa) são atualizados imediatamente a cada alteração válida nas entradas, mantendo o botão **Calcular** como apoio e ocultando o resultado se algum campo ficar inválido.
+- Agora é possível copiar o resumo do cálculo em linhas separadas (incluindo o detalhamento de centavos de sobra, quando houver) com confirmação visível e acessível para colar direto em mensagens.
+- Agora há o botão **Limpar** para reiniciar a calculadora em um clique, restaurando os padrões (`10%` de gorjeta e `1` pessoa) e devolvendo o foco ao campo do valor da conta.
+
 ## [1.0.0] - 2026-11-28
 
 ### Adicionado
