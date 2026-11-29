@@ -4,6 +4,8 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 
 ## [Não lançado]
 
+## [1.0.0] - 2026-11-28
+
 ### Adicionado
 
 - Agora é possível informar o valor da conta em reais (de R$ 0,01 a R$ 99.999,99, com vírgula, ponto ou separador de milhar brasileiro) com mensagens claras em caso de erro.

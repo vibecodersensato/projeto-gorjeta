@@ -39,6 +39,10 @@ Calcula a gorjeta e divide o total em reais de forma rápida e sem diferença de
 | Rodar em desenvolvimento | Abrir `index.html` no navegador (ou `npx serve .` opcional) |
 | Rodar os testes | Abrir `tests/tests.html` no navegador (ou `node tests/calc.test.js`) |
 
+## Versão atual
+
+1.0.0. O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
+
 ## Este projeto foi criado com Urdume
 
 <a href="https://github.com/gustavoguanabara/urdume"><picture><source media="(prefers-color-scheme: dark)" srcset="urdume/imgs/urdume-flat-light.png"><img src="urdume/imgs/urdume-flat-dark.png" width="80" align="left" alt="Símbolo do Urdume"></picture></a>
