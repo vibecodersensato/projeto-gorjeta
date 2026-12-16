@@ -4,7 +4,7 @@ Calcula a gorjeta e divide o total em reais de forma rápida e sem diferença de
 
 ## Experimente
 
-Acesse https://vibecodersensato.github.io/jogo-palavras/ para experimentar o projeto funcionando.
+Acesse https://vibecodersensato.github.io/projeto-gorjeta/ para experimentar o projeto funcionando.
 
 ## Para quem é
 
