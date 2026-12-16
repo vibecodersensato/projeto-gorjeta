@@ -2,6 +2,10 @@
 
 Calcula a gorjeta e divide o total em reais de forma rápida e sem diferença de centavos, eliminando a demora e os erros comuns ao fechar a conta no fim de uma refeição.
 
+## Experimente
+
+Acesse https://vibecodersensato.github.io/jogo-palavras/ para experimentar o projeto funcionando.
+
 ## Para quem é
 
 - **Organizador da conta do grupo:** calcula a gorjeta e divide o total com gorjeta entre as pessoas sem diferença na soma final, deixando claro quem paga um centavo a mais quando houver centavos de sobra.
